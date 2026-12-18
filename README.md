@@ -1,5 +1,7 @@
 # tabfm-label-noise
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25398989.svg)](https://doi.org/10.5281/zenodo.25398989)
+
 Code and results for the article *Tabular foundation models under structured label noise:
 robustness, noisy-label detection and in-context cleaning* (submitted to PeerJ Computer Science).
 
@@ -180,7 +182,7 @@ E2 has not been run.
 ## Citation
 
 If you use this code or these results, please cite the article (details to be added on publication) and
-the archived version of this repository: Zenodo DOI to be added. See `CITATION.cff`.
+the archived version of this repository on Zenodo, https://doi.org/10.5281/zenodo.25398989. See `CITATION.cff`.
 
 ## Licence
 
