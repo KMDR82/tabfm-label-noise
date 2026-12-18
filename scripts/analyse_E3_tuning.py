@@ -19,7 +19,7 @@ Tests (dataset-level means over the five folds, N = 30, Wilcoxon signed-rank, ze
   * check: one Holm family over all 16 foundation-model-vs-tuned tests
 
 Outputs (OUT, default ROOT/results/figures_additional/E3)
-  E3_comparisons.csv, E3_tuning_summary.csv, E3_advantage.csv, E3_check.csv,
+  E3_comparisons.csv, E3_tuning_summary.csv, E3_advantage.csv, E3_check.csv, E3_fold0_check.csv,
   table_tuned_trees.tex (Table 8 of the article)
 
 Usage: python analyse_E3_tuning.py [ROOT] [OUT]
@@ -131,6 +131,22 @@ comp.to_csv(OUT / "E3_comparisons.csv", index=False)
 tsum.to_csv(OUT / "E3_tuning_summary.csv", index=False)
 adv.to_csv(OUT / "E3_advantage.csv", index=False)
 chk.to_csv(OUT / "E3_check.csv", index=False)
+
+
+# check of the overlap between tuning data and test folds: the search used the training part of
+# fold 0, which contains the test rows of folds 1-4; fold 0's own test rows were not used.
+f0 = []
+for nt, rho in CONDS:
+    sub = rows[(rows.noise_type == nt) & np.isclose(rows.noise_rate, rho) & (rows.fold == 0)]
+    w0 = sub.set_index(["task_id", "model"]).balanced_accuracy.unstack().round(10)
+    for fam, pairs in [("tuning_gain", [(f"{m}_tuned", m) for m in TUNED]),
+                       ("fm_vs_tuned", [(a, f"{m}_tuned") for a in FMS for m in TUNED])]:
+        ps = [stats.wilcoxon(w0[a] - w0[b], zero_method="wilcox").pvalue for a, b in pairs]
+        for (a, b), pv, pa in zip(pairs, ps, holm(ps)):
+            d = w0[a] - w0[b]
+            f0.append(dict(noise_type=nt, noise_rate=rho, family=fam, model_a=a, model_b=b, folds="fold 0 only",
+                           median_diff=d.median(), wins=int((d > 0).sum()), N=len(d), p=pv, p_holm=pa))
+pd.DataFrame(f0).to_csv(OUT / "E3_fold0_check.csv", index=False)
 
 
 def fp(p):

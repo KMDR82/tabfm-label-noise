@@ -38,7 +38,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 MODELS = ["tabpfn25", "tabiclv2", "catboost", "xgboost", "rf"]
 FMS, TREES = ["tabpfn25", "tabiclv2"], ["catboost", "xgboost", "rf"]
-NAME = {"tabpfn25": "TabPFN-2.5", "tabiclv2": "TabICLv2", "catboost": "CatBoost", "xgboost": "XGBoost", "rf": "RF"}
+NAME = {"tabpfn25": "TabPFN-2.5", "tabiclv2": "TabICLv2", "catboost": "CatBoost", "xgboost": "XGBoost", "rf": "Random Forest"}
 REFS = ["lr", "knn", "rf"]
 REFNAME = {"lr": "LR (main run)", "knn": "$k$NN", "rf": "Random forest"}
 KEY = ["task_id", "fold", "reference", "noise_rate", "model"]
@@ -131,7 +131,7 @@ L.append(r"\begin{tabular}{llcccccccc}")
 L.append(r"\toprule")
 L.append(r"\multicolumn{10}{l}{(a) Mean rank in balanced accuracy (1 = best) and Friedman test, $N=30$}\\")
 L.append(r"\midrule")
-L.append(r"Reference & $\rho$ & Jaccard & " + " & ".join(NAME[m] for m in MODELS) + r" & Friedman $p$ & Adv.\\")
+L.append(r"Reference & $\rho$ & Jaccard & " + " & ".join({**NAME, "rf": "RF"}[m] for m in MODELS) + r" & Friedman $p$ & Adv.\\")
 L.append(r"\midrule")
 for ref in REFS:
     for i, rho in enumerate(sorted(ranks.noise_rate.unique())):

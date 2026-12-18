@@ -92,10 +92,10 @@ ax.tick_params(length=0)
 for i in range(M.shape[0]):
     for j in range(M.shape[1]):
         if abs(M[i, j]) >= 0.05:
-            ax.text(j, i, f"{M[i, j]:+.2f}", ha="center", va="center", fontsize=5,
+            ax.text(j, i, f"{M[i, j]:+.2f}", ha="center", va="center", fontsize=5.8,
                     color="white" if abs(M[i, j]) > 0.55 * lim else "#1f2933")
 cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
-cb.set_label("Best foundation model minus best tree ensemble\n(balanced accuracy)", fontsize=8)
+cb.set_label("Better foundation model minus best tree ensemble\n(balanced accuracy)", fontsize=8)
 cb.ax.tick_params(labelsize=7)
 out = piv[["task_id", "noise_type", "noise_rate"] + MODELS + ["best_fm", "best_tree", "adv"]]
 out = out.merge(meta[["task_id", "name", "n", "d", "K"]], on="task_id")
@@ -142,7 +142,7 @@ for i, (p, _, _) in enumerate(props):
     for k, (t, l) in enumerate(zip(NT, lines)):
         axes[i].text(0.03 + 0.32 * k, 1.04, l, transform=axes[i].transAxes, fontsize=6.4,
                      color=NT_COL[t], ha="left", va="bottom")
-axes[0].set_ylabel("Retention gap at $\\rho$ = 0.2\n(FM mean minus tree mean)", fontsize=8)
+axes[0].set_ylabel("Retention gap at $\\rho$ = 0.20\n(FM mean minus tree mean)", fontsize=8)
 axes[-1].legend(frameon=False, fontsize=7, loc="center left", bbox_to_anchor=(1.02, 0.5))
 fig.subplots_adjust(wspace=0.12)
 save(fig, "properties_vs_retention_gap",
@@ -195,7 +195,7 @@ for i, t in enumerate(NT):
 ymax = max(a.get_ylim()[1] for a in axes[1]); [a.set_ylim(0, ymax) for a in axes[1]]
 h, l = axes[0, 2].get_legend_handles_labels()
 for r in RATES:
-    h.append(plt.scatter([], [], s=8 + 80 * r, color="#8a96a3", lw=0)); l.append(rf"$\rho$ = {r:g}")
+    h.append(plt.scatter([], [], s=8 + 80 * r, color="#8a96a3", lw=0)); l.append(rf"$\rho$ = {r:.2f}")
 fig.legend(h, l, frameon=False, fontsize=7, loc="center left", bbox_to_anchor=(0.99, 0.5), markerscale=1.3)
 fig.subplots_adjust(hspace=0.55, wspace=0.28)
 save(fig, "cl_precision_recall_flagging", q)
@@ -227,7 +227,7 @@ for i, t in enumerate(NT):
     ax.set_xlabel("Advantage on clean data", fontsize=8)
     ax.tick_params(labelsize=7.5)
     panel(ax, i, -0.26)
-axes[0].set_ylabel(r"Advantage at $\rho$ = 0.2", fontsize=8)
+axes[0].set_ylabel(r"Advantage at $\rho$ = 0.20", fontsize=8)
 hh = [plt.scatter([], [], s=18, color="#52606d", lw=0),
       plt.scatter([], [], s=18, facecolor="white", edgecolor="#52606d", lw=0.9)]
 axes[-1].legend(hh, ["Gap widens", "Gap narrows"], frameon=False, fontsize=7, loc="center left",

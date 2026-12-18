@@ -37,7 +37,8 @@ out-of-fold probabilities (Experiment B), removal of flagged samples from the tr
 | `results/figures_additional/E1/` | Output of that script: ranks, pooled comparisons, advantage, flip overlap, check file and the article table `table_reference_sensitivity.tex` (Table 7) |
 | `results/extra/E3/` | Experiment E3 as run: `E3_predictive.csv` (tuned CatBoost and XGBoost, one row per dataset, fold, condition and model), `E3_tuning.csv` (selected setting, inner-CV balanced accuracy and search time per dataset and model) and the notebook's summary table |
 | `scripts/analyse_E3_tuning.py` | Recomputes the E3 tests from the raw rows (foundation models and default trees taken from repetition 0 of `results_predictive.csv`) and checks them against the notebook's table |
-| `results/figures_additional/E3/` | Output of that script: comparisons, tuning summary, advantage, check file, differences from the notebook and the article table `table_tuned_trees.tex` (Table 8) |
+| `results/figures_additional/E3/` | Output of that script: comparisons, tuning summary, advantage, check file, differences from the notebook, the same comparisons on the first fold alone (`E3_fold0_check.csv`, whose test rows were not used for tuning) and the article table `table_tuned_trees.tex` (Table 8) |
+| `scripts/cleaned_trees_vs_foundation_models.py` | Compares the uncleaned foundation models with the tree ensembles cleaned with their own confident-learning flags (repetition 0, averaged over the four rates of a noise type, Wilcoxon with Holm over 6 pairs); writes `results/figures_additional/cleaned_trees_vs_foundation_models.csv` |
 | `extra/tabfm_extra.ipynb` | Optional Experiment E: other reference models for instance-dependent noise, detection at fixed inspection budgets, tuned CatBoost and XGBoost (see `extra/README_extra.md`) |
 | `SHA256SUMS` | Checksums of every file under `results/` |
 
@@ -59,17 +60,17 @@ another job during part of the main run. Computational cost is reported from Exp
 | Table 10 | `results/output/tables/table_cleaning` |
 | Table 11 | `results/runtime/output/tables/table_runtime` |
 | Figure 2 | `results/fig/bacc_vs_rate` |
-| Figure 3 | `results/fig/ece_vs_rate` |
-| Figure 4 | `results/fig/critical_difference_rho020` |
-| Figure 5 | `results/figures_additional/advantage_clean_vs_noisy` |
-| Figure 6 | `results/figures_additional/dataset_advantage_map` |
+| Figure 3 | `results/fig/critical_difference_rho020` |
+| Figure 4 | `results/figures_additional/advantage_clean_vs_noisy` |
+| Figure 5 | `results/figures_additional/dataset_advantage_map` |
+| Figure 6 | `results/fig/ece_vs_rate` |
 | Figure 7 | `results/fig/detection_auroc` |
 | Figure 8 | `results/figures_additional/cl_precision_recall_flagging` |
 | Figure 9 | `results/fig/cleaning_gain` |
 | Figure 10 | `results/runtime/fig/runtime` |
 | Supplemental Figure S1 | `results/figures_additional/properties_vs_retention_gap` |
 
-Table 1 (software versions) is taken from `results/model/versions.json`. Figure 1 is the pipeline
+Table 1 (software versions) is taken from `results/model/versions.json`, with scipy and numpy from `requirements.txt` and Python from `results/runtime/output/hardware.json`. In the article, Tables 3, 9 and 10 list noise types and models in the order used elsewhere (None, Symmetric, Class-conditional, Instance-dependent; TabPFN-2.5, TabICLv2, CatBoost, XGBoost, Random Forest), and Table 10 is rounded to three decimals; the values are those of the files above. Figure 1 is the pipeline
 diagram and has no data. Each figure has `.pdf`, `.png` (300 dpi) and `.csv` (the plotted values).
 
 ## Data
@@ -175,6 +176,12 @@ E3 has also been run; its rows are in `results/extra/E3/` and the article's Tabl
 
 ```bash
 python scripts/analyse_E3_tuning.py . results/figures_additional/E3
+```
+
+The comparison of uncleaned foundation models with cleaned tree ensembles reported with Table 10 of the article is computed with
+
+```bash
+python scripts/cleaned_trees_vs_foundation_models.py . results/figures_additional
 ```
 
 E2 has not been run.
