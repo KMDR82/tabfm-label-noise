@@ -1,0 +1,6 @@
+column,rows,max_abs_diff
+median_diff,24,4.758581896580072e-11
+wins,24,0.0
+N,24,0.0
+p (fm_vs_tuned),16,0.0018671094761072426
+p_holm (fm_vs_tuned),16,0.0018671094761072426

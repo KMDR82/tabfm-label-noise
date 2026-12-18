@@ -1,0 +1,18 @@
+\begin{tabular}{lcccc}
+\toprule
+ & None & Symmetric & Class-cond. & Inst.-dep.\\
+ & ($\rho=0$) & ($\rho=0.20$) & ($\rho=0.20$) & ($\rho=0.20$)\\
+\midrule
+\multicolumn{5}{l}{(a) Gain from tuning: tuned minus default (Holm-adjusted $p$, datasets improved of 30)}\\
+\midrule
+CatBoost & +0.010 ($<$0.001, 25) & +0.001 (0.556, 16) & $-$0.003 (0.440, 12) & +0.003 (0.221, 17)\\
+XGBoost & +0.005 (0.007, 22) & +0.006 (0.184, 21) & +0.009 (0.123, 20) & +0.008 (0.003, 22)\\
+\midrule
+\multicolumn{5}{l}{(b) Foundation model minus tuned tree ensemble (Holm-adjusted $p$, datasets won of 30)}\\
+\midrule
+TabPFN-2.5 vs tuned CatBoost & +0.009 (0.082, 20) & +0.025 (0.245, 20) & +0.035 (\textbf{0.005}, 25) & +0.005 (0.438, 18)\\
+TabPFN-2.5 vs tuned XGBoost & +0.017 (\textbf{0.047}, 22) & +0.031 (0.077, 21) & +0.062 (\textbf{0.005}, 24) & +0.007 (0.570, 17)\\
+TabICLv2 vs tuned CatBoost & +0.013 (\textbf{0.009}, 24) & +0.032 (\textbf{0.028}, 23) & +0.050 (\textbf{$<$0.001}, 27) & +0.012 (0.099, 21)\\
+TabICLv2 vs tuned XGBoost & +0.023 (\textbf{$<$0.001}, 24) & +0.039 (\textbf{0.007}, 24) & +0.064 (\textbf{$<$0.001}, 25) & +0.011 (0.438, 18)\\
+\bottomrule
+\end{tabular}

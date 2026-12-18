@@ -1,0 +1,38 @@
+{
+  "when": "2026-12-15T20:42:44",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.13.18",
+  "cpu": "Intel(R) Core(TM) i9-14900K",
+  "logical_cpus": 32,
+  "memory_gb_visible": 47.0,
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "gpu_memory_gb": 24.0,
+  "nvidia_driver": "596.86",
+  "cuda_runtime": "13.2",
+  "torch_threads": 16,
+  "n_jobs": -1,
+  "device": "cuda",
+  "tabicl_checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+  "placement": {
+    "tabpfn25": "cuda",
+    "tabiclv2": "cuda",
+    "xgboost": "cuda",
+    "catboost": "cpu",
+    "rf": "cpu"
+  },
+  "load1_at_start": 0.0,
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "catboost": "1.2.10",
+  "torch": "2.15.0",
+  "tabpfn": "10.3.0",
+  "tabicl": "2.2.1",
+  "openml": "0.15.1",
+  "warmup_s": {
+    "tabpfn25": 1.34,
+    "tabiclv2": 0.52,
+    "catboost": 0.52,
+    "xgboost": 0.33,
+    "rf": 0.09
+  }
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or these results, please cite it as below."
+title: "tabfm-label-noise: code and results for tabular foundation models under structured label noise"
+type: software
+authors:
+  - family-names: Akkaya
+    given-names: Ahmet
+    orcid: "https://orcid.org/0000-0003-4836-2310"
+    affiliation: "Bandırma Onyedi Eylül University"
+repository-code: "https://github.com/KMDR82/tabfm-label-noise"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - tabular foundation models
+  - label noise
+  - TabPFN
+  - TabICL
+  - noisy-label detection

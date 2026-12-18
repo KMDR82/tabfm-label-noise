@@ -1,0 +1,2 @@
+noise_type,comparison,median_diff,wins,wins_nb,losses,p,p_nb,p_holm,p_holm_nb
+none,tabpfn25 vs catboost_tuned,0.00920688435,20,20,10,0.08219836881898056,0.0840654782950878,0.08219836881898056,0.0840654782950878

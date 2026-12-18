@@ -1,0 +1,11 @@
+{
+  "sklearn": "1.9.1",
+  "xgboost": "3.4.1",
+  "catboost": "1.2.10",
+  "cleanlab": "2.9.0",
+  "torch": "2.15.0+cu132",
+  "tabicl_checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+  "tabpfn": "10.3.0",
+  "tabicl": "2.2.1",
+  "openml": "0.15.1"
+}

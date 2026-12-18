@@ -1,0 +1,21 @@
+# Pinned versions tested in the CPU smoke test (2026-12-11, Python 3.13).
+# torch: install the CUDA build for your driver first (see README, step 1);
+# the pin below is the version the code was tested with.
+torch==2.15.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1   # tabpfn 10.3.0 fails to import with scikit-learn 1.10.0
+scipy==1.18.1
+xgboost==3.4.1
+catboost==1.2.10
+openml==0.15.1
+cleanlab==2.9.0
+matplotlib==3.11.2
+pyarrow==26.0.1
+tabpfn==10.3.0
+tabicl==2.2.1
+huggingface_hub==2.7.0
+tqdm==4.70.1
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0

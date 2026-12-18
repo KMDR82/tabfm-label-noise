@@ -1,0 +1,26 @@
+\begin{tabular}{llrr}
+\toprule
+Noise & Model & CL cleaning & Oracle \\
+\midrule
+Class-conditional & CatBoost & 0.0161 & 0.0158 \\
+Class-conditional & Random Forest & 0.0118 & 0.0079 \\
+Class-conditional & TabICLv2 & 0.0019 & 0.0105 \\
+Class-conditional & TabPFN-2.5 & 0.0045 & 0.0197 \\
+Class-conditional & XGBoost & 0.0166 & 0.0307 \\
+Instance-dependent & CatBoost & 0.0073 & 0.0193 \\
+Instance-dependent & Random Forest & 0.0030 & 0.0149 \\
+Instance-dependent & TabICLv2 & 0.0075 & 0.0268 \\
+Instance-dependent & TabPFN-2.5 & 0.0090 & 0.0261 \\
+Instance-dependent & XGBoost & 0.0022 & 0.0228 \\
+None & CatBoost & -0.0002 & -- \\
+None & Random Forest & -0.0026 & -- \\
+None & TabICLv2 & -0.0004 & -- \\
+None & TabPFN-2.5 & 0.0000 & -- \\
+None & XGBoost & -0.0077 & -- \\
+Symmetric & CatBoost & 0.0138 & 0.0209 \\
+Symmetric & Random Forest & 0.0042 & 0.0130 \\
+Symmetric & TabICLv2 & 0.0066 & 0.0171 \\
+Symmetric & TabPFN-2.5 & 0.0090 & 0.0212 \\
+Symmetric & XGBoost & 0.0135 & 0.0322 \\
+\bottomrule
+\end{tabular}

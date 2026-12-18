@@ -1,0 +1,3 @@
+model,n,cv_nan,seconds_median,seconds_min,seconds_max,seconds_total_h,median_bagging_temperature,median_depth,median_iterations,median_l2_leaf_reg,median_learning_rate,median_random_strength,median_colsample_bytree,median_max_depth,median_min_child_weight,median_n_estimators,median_reg_alpha,median_reg_lambda,median_subsample
+catboost,30,0,162.5580098999926,10.67384686099831,9813.657499144,8.09025307438305,0.5490297682904024,5.0,646.0,2.7137598676074512,0.0946385079009594,0.8565544230320917,,,,,,,
+xgboost,30,0,202.88290576800864,19.67804267597967,2660.8838023799763,3.8150241697677774,,,,,0.11571856806220499,,0.6582205005470048,5.0,1.7727694915318968,570.0,0.040532353909807375,0.04931754445561978,0.7980516290282567

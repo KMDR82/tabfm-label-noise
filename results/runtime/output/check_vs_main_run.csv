@@ -1,0 +1,6 @@
+model,max,mean
+catboost,0.0,0.0
+rf,0.0,0.0
+tabiclv2,0.0,0.0
+tabpfn25,0.0,0.0
+xgboost,0.0,0.0

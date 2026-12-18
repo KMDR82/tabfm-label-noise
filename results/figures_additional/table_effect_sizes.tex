@@ -1,0 +1,37 @@
+\begin{tabular}{llrrrr}
+\toprule
+Noise & Comparison & Median $\Delta$ [95\% CI] & W/L & $r_{\mathrm{rb}}$ & $|\Delta|\ge0.01$ \\
+\midrule
+None & TabICLv2 vs TabPFN-2.5 & 0.008 [0.004, 0.010] & 25/4 & 0.84 & 12 \\
+None & TabPFN-2.5 vs CatBoost & 0.017 [0.009, 0.031] & 24/6 & 0.63 & 25 \\
+None & TabPFN-2.5 vs XGBoost & 0.020 [0.003, 0.035] & 23/7 & 0.56 & 20 \\
+None & TabPFN-2.5 vs Random Forest & 0.023 [0.010, 0.053] & 25/5 & 0.72 & 24 \\
+None & TabICLv2 vs CatBoost & 0.022 [0.015, 0.032] & 28/2 & 0.93 & 23 \\
+None & TabICLv2 vs XGBoost & 0.024 [0.013, 0.039] & 26/4 & 0.81 & 23 \\
+None & TabICLv2 vs Random Forest & 0.028 [0.018, 0.054] & 27/3 & 0.93 & 27 \\
+\addlinespace
+Symmetric & TabICLv2 vs TabPFN-2.5 & 0.014 [0.009, 0.017] & 28/2 & 0.98 & 20 \\
+Symmetric & TabPFN-2.5 vs CatBoost & 0.014 [0.009, 0.031] & 22/8 & 0.52 & 26 \\
+Symmetric & TabPFN-2.5 vs XGBoost & 0.047 [0.015, 0.062] & 22/8 & 0.57 & 26 \\
+Symmetric & TabPFN-2.5 vs Random Forest & 0.024 [0.008, 0.048] & 22/8 & 0.57 & 24 \\
+Symmetric & TabICLv2 vs CatBoost & 0.020 [0.016, 0.046] & 26/4 & 0.76 & 27 \\
+Symmetric & TabICLv2 vs XGBoost & 0.053 [0.036, 0.071] & 26/4 & 0.77 & 28 \\
+Symmetric & TabICLv2 vs Random Forest & 0.035 [0.017, 0.061] & 26/4 & 0.79 & 27 \\
+\addlinespace
+Class-conditional & TabICLv2 vs TabPFN-2.5 & 0.013 [0.008, 0.025] & 27/3 & 0.94 & 18 \\
+Class-conditional & TabPFN-2.5 vs CatBoost & 0.026 [0.016, 0.034] & 24/6 & 0.70 & 25 \\
+Class-conditional & TabPFN-2.5 vs XGBoost & 0.058 [0.037, 0.068] & 25/5 & 0.69 & 29 \\
+Class-conditional & TabPFN-2.5 vs Random Forest & 0.031 [0.016, 0.058] & 25/5 & 0.69 & 26 \\
+Class-conditional & TabICLv2 vs CatBoost & 0.042 [0.024, 0.059] & 28/2 & 0.85 & 27 \\
+Class-conditional & TabICLv2 vs XGBoost & 0.064 [0.049, 0.086] & 27/3 & 0.87 & 29 \\
+Class-conditional & TabICLv2 vs Random Forest & 0.054 [0.033, 0.065] & 27/3 & 0.86 & 28 \\
+\addlinespace
+Instance-dependent & TabICLv2 vs TabPFN-2.5 & 0.005 [0.002, 0.010] & 24/6 & 0.78 & 10 \\
+Instance-dependent & TabPFN-2.5 vs CatBoost & 0.012 [0.005, 0.023] & 22/8 & 0.66 & 21 \\
+Instance-dependent & TabPFN-2.5 vs XGBoost & 0.018 [0.002, 0.033] & 21/9 & 0.54 & 25 \\
+Instance-dependent & TabPFN-2.5 vs Random Forest & 0.014 [0.007, 0.043] & 25/5 & 0.73 & 21 \\
+Instance-dependent & TabICLv2 vs CatBoost & 0.015 [0.014, 0.032] & 23/7 & 0.82 & 24 \\
+Instance-dependent & TabICLv2 vs XGBoost & 0.024 [0.010, 0.043] & 23/7 & 0.66 & 25 \\
+Instance-dependent & TabICLv2 vs Random Forest & 0.020 [0.011, 0.045] & 26/4 & 0.88 & 23 \\
+\bottomrule
+\end{tabular}

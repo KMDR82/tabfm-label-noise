@@ -1,0 +1,26 @@
+# outputs written by a new run (archived results live in results/)
+/dataset/
+/model/
+/output/
+/fig/
+/smoke_run/
+/runtime/output/
+/extra/output/
+/extra/fig/
+/runtime/fig/
+*_executed.ipynb
+*.log
+done_jobs.csv
+failures.csv
+
+# caches and weights
+__pycache__/
+.ipynb_checkpoints/
+*.ckpt
+*.pt
+*.parquet
+catboost_info/
+
+# secrets
+.env
+*token*
